@@ -27,7 +27,7 @@
   "workbench.statusBar.visible": true,
   "workbench.editor.showTabs": "multiple",
   "workbench.layoutControl.enabled": false,
-  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.editor.editorActionsLocation": "titleBar",
   "workbench.browser.showInTitleBar": false,
   "workbench.startupEditor": "none",
   "workbench.preferredHighContrastLightColorTheme": "Visual Studio Light",
@@ -41,7 +41,7 @@
   "editor.fontLigatures": "'calt', 'liga'",
   "editor.minimap.enabled": false,
   "editor.stickyScroll.enabled": false,
-  "editor.lineNumbers": "off",
+  "editor.lineNumbers": "on",
   "editor.glyphMargin": false,
   "editor.wordWrap": "on",
 
@@ -125,7 +125,8 @@
       "after": [":"]
     }
   ],
-  "chat.titleBar.openInAgentsWindow.enabled": false
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "workbench.preferredHighContrastColorTheme": "Atom One Dark"
 
   // Alternative font:
   // "editor.fontFamily": "'Iosevka Nerd Font Mono', 'JetBrains Mono', monospace"

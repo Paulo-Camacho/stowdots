@@ -32,3 +32,6 @@ if vim.env.NVIM_734_DEV ~= "0" and vim.uv.fs_stat(theme_dev) then
 end
 
 vim.cmd.colorscheme("734-light")
+
+vim.g.theme734_cursor = false -- leave 'guicursor' alone
+vim.g.theme734_yank = false   -- no yank flash (use this if you already have a TextYankPost highlight)
