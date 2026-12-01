@@ -36,3 +36,14 @@ personal dot files
       machine-local in `~/.config/tern`
     - preserve an existing config and link it into place:
         - $ stow --adopt --no-folding tern
+
+- hyprland input / trackpad (Omarchy)
+    - `hypr-input/.config/hypr/input.lua` holds the 'real' settings:
+      natural scrolling, clickfinger, per-app scroll speeds, three-finger
+      workspace swipes, and device-specific pointer speed/acceleration.
+    - restore on an Omarchy install from `~/stowdots`:
+        - back up and move aside an existing `~/.config/hypr/input.lua` first;
+          `--adopt` would import that machine's settings over the saved version.
+        - $ stow --no-folding --target="$HOME" hypr-input
+        - the main Hyprland config must load `require("hypr.input")` after
+    - the `pixa3854:00-093a:0274-touchpad` framework13's trackpad.
