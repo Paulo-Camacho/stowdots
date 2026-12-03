@@ -41,9 +41,21 @@ personal dot files
     - `hypr-input/.config/hypr/input.lua` holds the 'real' settings:
       natural scrolling, clickfinger, per-app scroll speeds, three-finger
       workspace swipes, and device-specific pointer speed/acceleration.
+    - Brave's `brave_scroll = 0.10` is the shared reference for the listed
+      Chromium/Electron apps, including Claude, ChatGPT, Obsidian, native
+      Discord/Vesktop, and Brave/Chrome/Chromium web apps. The old Discord-only
+      exception is covered by the general browser-app rule.
+    - Other app values are intentional toolkit/scroll-distance compensation:
+      Spotify 0.15, Evince/Xournal++ 0.20, Code 0.30, Files 0.45, Zed 0.55,
+      Alacritty/Kitty/Foot 0.80, Tern 1.00; unmatched apps keep the 0.25 default.
+      Equal numbers do not guarantee equal on-screen travel. Live settings are
+      verified; perceived cross-app consistency still needs a swipe comparison.
+    - The Logitech G305 X SL has a separate pointer sensitivity of -0.3;
+      trackpad pointer acceleration and mouse wheel settings are independent.
     - restore on an Omarchy install from `~/stowdots`:
         - back up and move aside an existing `~/.config/hypr/input.lua` first;
           `--adopt` would import that machine's settings over the saved version.
         - $ stow --no-folding --target="$HOME" hypr-input
         - the main Hyprland config must load `require("hypr.input")` after
-    - the `pixa3854:00-093a:0274-touchpad` framework13's trackpad.
+          Omarchy's defaults.
+    - Framework 13 touchpad device: `pixa3854:00-093a:0274-touchpad`.

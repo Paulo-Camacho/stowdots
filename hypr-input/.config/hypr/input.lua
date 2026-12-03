@@ -24,11 +24,15 @@ hl.config({
 -- their toolkit turns the same swipe into more or less movement. A rule
 -- replaces the default (it does not multiply it). Classes must match in full.
 -- Rules apply in this order; if two match a window, the later one wins.
+-- Brave is the reference for Chromium/Electron apps and browser-installed apps.
+-- Other toolkits keep their existing calibrated values below.
+local brave_scroll = 0.10
 local touchpad_scroll = {
   -- Chromium/Electron: scrolls far per unit, so slow it down.
-  { "(brave-browser|chromium|[Cc]hromium-browser|[Gg]oogle-chrome.*)", 0.10 },
-  { "chatgpt", 0.10 },
-  { "(obsidian|md\\.obsidian\\.Obsidian)", 0.10 },
+  { "(brave-browser|chromium|[Cc]hromium-browser|[Gg]oogle-chrome.*|(brave|chrome|chromium)-.*)", brave_scroll },
+  { "(chatgpt|com\\.anthropic\\.Claude|[Cc]laude)", brave_scroll },
+  { "([Dd]iscord.*|com\\.discordapp\\.Discord|[Vv]esktop|dev\\.vencord\\.Vesktop)", brave_scroll },
+  { "(obsidian|md\\.obsidian\\.Obsidian)", brave_scroll },
   { "spotify", 0.15 },
   { "org.gnome.Evince", 0.20 },
   { "com.github.xournalpp.xournalpp", 0.20 },
@@ -39,7 +43,6 @@ local touchpad_scroll = {
   -- Terminals scroll in whole lines.
   { "(Alacritty|kitty|foot)", 0.80 },
   { "so\\.stencil\\.tern", 1 },
-  { "(brave|chrome|chromium)-discord\\.com.*", 1.00 },
 }
 
 for _, rule in ipairs(touchpad_scroll) do
@@ -54,7 +57,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 -- Laptop touchpad: slightly faster pointer, with acceleration.
 hl.device({
   name = "pixa3854:00-093a:0274-touchpad",
-  sensitivity = 0.2,
+  sensitivity = 0.3,
   accel_profile = "adaptive",
 })
 
@@ -67,4 +70,10 @@ hl.device({
 hl.device({
   name = "x8se-mouse",
   sensitivity = -0.2,
+})
+
+-- Logitech G305 X SL: slower pointer.
+hl.device({
+  name = "g305-x-sl-mouse",
+  sensitivity = -0.3,
 })

@@ -62,8 +62,6 @@ vim.pack.add({
 	"https://github.com/nvim-mini/mini.ai",
 	"https://github.com/nvim-mini/mini.surround",
 	"https://github.com/nvim-mini/mini.pairs",
-	-- the 1.0 branch is the one the author supports; main is the dev branch
-	{ src = "https://github.com/jake-stewart/multicursor.nvim", version = "1.0" },
 
 	-- colorscheme (734 + 734-light), loaded by init.lua
 	"git@github.com:Paulo-Camacho/734.git",

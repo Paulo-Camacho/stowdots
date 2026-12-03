@@ -129,37 +129,6 @@ map("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>", { desc = "location lis
 map("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "quickfix list" })
 map("n", "<leader>xt", "<cmd>TodoTrouble<cr>", { desc = "todo comments" })
 
--- ------------------------------------------------------------ multicursor ---
--- <C-d> is VSCode's "add the next occurrence of this word to the selection":
--- press it once to put a cursor on the word under the cursor, again for the
--- next match, and keep going. `c`, `d`, `i` and friends then run at every
--- cursor. <Esc> collapses back to one.
---
--- this takes <C-d> away from half-page-down. <C-f>/<C-b> still page, and
--- <C-u> still scrolls up half a page.
-local function mc(fn, ...)
-	local args = { ... }
-	return function() require("multicursor-nvim")[fn](unpack(args)) end
-end
-
-map({ "n", "x" }, "<C-d>", mc("matchAddCursor", 1), { desc = "cursor at next match" })
-map({ "n", "x" }, "<leader>mD", mc("matchAddCursor", -1), { desc = "cursor at previous match" })
-map({ "n", "x" }, "<leader>md", mc("matchSkipCursor", 1), { desc = "skip this match" })
--- VSCode's ctrl+shift+L: one cursor on every occurrence in the buffer at once
-map({ "n", "x" }, "<leader>ma", mc("matchAllAddCursors"), { desc = "cursor on every match" })
--- a column of cursors, like alt+click-dragging down a gutter
-map({ "n", "x" }, "<leader>mj", mc("lineAddCursor", 1), { desc = "add cursor below" })
-map({ "n", "x" }, "<leader>mk", mc("lineAddCursor", -1), { desc = "add cursor above" })
-map({ "n", "x" }, "<leader>ms", mc("splitCursors"), { desc = "split selection by regex" })
-map("x", "<leader>mv", mc("visualToCursors"), { desc = "cursor on each selected line" })
--- park every extra cursor without losing them; <Esc> then brings them back
-map({ "n", "x" }, "<C-q>", mc("toggleCursor"), { desc = "freeze/unfreeze cursors" })
-map("n", "<leader>mr", mc("restoreCursors"), { desc = "restore the last cursor set" })
-
-map("n", "<C-LeftMouse>", mc("handleMouse"), { desc = "add cursor at click" })
-map("n", "<C-LeftDrag>", mc("handleMouseDrag"), { desc = "drag a cursor selection" })
-map("n", "<C-LeftRelease>", mc("handleMouseRelease"), { desc = "finish cursor drag" })
-
 -- ------------------------------------------------------------------- code ---
 map(
 	{ "n", "x" },
