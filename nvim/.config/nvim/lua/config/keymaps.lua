@@ -55,10 +55,10 @@ local function pick(name)
 end
 
 map("n", "<leader><leader>", pick("find_files"), { desc = "find files" })
--- find files under the current buffer's dir (oil's dir when inside oil),
--- falling back to cwd for unnamed buffers
+-- find files under the current buffer's dir, falling back to cwd for unnamed
+-- buffers
 map("n", "<leader>.", function()
-	local dir = require("oil").get_current_dir() or vim.fn.expand("%:p:h")
+	local dir = vim.fn.expand("%:p:h")
 	if dir == "" then
 		dir = vim.uv.cwd()
 	end
@@ -72,8 +72,8 @@ map("n", "<leader>/", pick("live_grep"), { desc = "grep workspace" })
 map("n", "<leader>sg", pick("live_grep"), { desc = "grep workspace" })
 map("n", "<leader>l", pick("buffers"), { desc = "buffer list" })
 map("n", "<leader>bb", pick("buffers"), { desc = "buffer list" })
-map("n", "<leader>r", pick("resume"), { desc = "resume last picker" })
-map("n", "<leader>sr", pick("oldfiles"), { desc = "recent files" })
+map("n", "<leader>r", pick("oldfiles"), { desc = "recent files" })
+map("n", "<leader>sR", pick("resume"), { desc = "resume last picker" })
 map("n", "<leader>sh", pick("help_tags"), { desc = "search help" })
 map("n", "<leader>sk", pick("keymaps"), { desc = "search keymaps" })
 map("n", "<leader>sd", pick("diagnostics"), { desc = "search diagnostics" })
@@ -86,21 +86,16 @@ map("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "search todo comments"
 map("n", "<leader>gc", pick("git_commits"), { desc = "git commits" })
 map("n", "<leader>gt", pick("git_status"), { desc = "git status" })
 
--- -------------------------------------------------------------------- oil ---
--- a toggle, same split view as `nvim .`. a bare `:Oil` from inside oil opens
--- the parent dir, so pressing it again walked up a level each time; from the
--- preview window it opened a second explorer there.
-map("n", "<leader>e", function()
-	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-		local buf = vim.api.nvim_win_get_buf(win)
-		if vim.bo[buf].filetype == "oil" and not vim.wo[win].previewwindow then
-			vim.api.nvim_set_current_win(win)
-			require("oil").close()
-			return
-		end
-	end
-	require("oil").open()
-end, { desc = "file explorer" })
+-- --------------------------------------------------------------- explorer ---
+-- the tree's root is fixed for this nvim: the directory you launched it in, or
+-- the one you named (`nvim ~/proj` cds there first, like `code ~/proj`). the
+-- tree's options live with snacks in config.editor.
+local arg = vim.fn.argv(0)
+if vim.fn.argc() == 1 and vim.fn.isdirectory(arg) == 1 then
+	vim.fn.chdir(arg)
+end
+local root = vim.uv.cwd()
+map("n", "<leader>e", function() require("snacks").explorer({ cwd = root }) end, { desc = "file tree" })
 
 -- ------------------------------------------------------ git / terminal ---
 map("n", "<leader>gg", function() require("snacks").lazygit() end, { desc = "lazygit" })

@@ -1,15 +1,32 @@
 -- blink.cmp: completion, snippets (friendly-snippets, picked up from the
 -- runtimepath) and signature help. the bracket-on-accept rule is in
 -- config.pairs.
+
+-- obsidian-style: <Tab>/<S-Tab> on a markdown list item shifts the whole line
+-- (<C-t>/<C-d>) wherever the cursor is. lives here because blink owns <Tab>.
+-- every markdown tab starts its own undo step (<C-g>u), so `u` after a stray
+-- tab (e.g. leaked from alt-tab) removes only the indent, not the sentence.
+local function md_list_shift(keys)
+	return function()
+		if vim.bo.filetype ~= "markdown" then return end
+		local line = vim.api.nvim_get_current_line()
+		local is_list = line:match("^%s*[-*+]%s") or line:match("^%s*%d+[.)]%s")
+		if not is_list and keys == "<C-d>" then return end -- <S-Tab> off a list does what it always did
+		vim.api.nvim_feedkeys(vim.keycode("<C-g>u" .. (is_list and keys or "<Tab>")), "ni", false)
+		return true
+	end
+end
+
 require("blink.cmp").setup({
-	-- <CR> accepts, <C-j>/<C-k> walk the menu to match the telescope bindings,
-	-- <Tab>/<S-Tab> hop between snippet placeholders.
+	-- <CR> accepts, <C-j>/<C-k> walk the menu to match the telescope bindings.
 	keymap = {
 		preset = "enter",
 		["<C-j>"] = { "select_next", "fallback" },
 		["<C-k>"] = { "select_prev", "fallback" },
 		["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
 		["<C-e>"] = { "hide", "fallback" },
+		["<Tab>"] = { "snippet_forward", md_list_shift("<C-t>"), "fallback" },
+		["<S-Tab>"] = { "snippet_backward", md_list_shift("<C-d>"), "fallback" },
 	},
 
 	completion = {

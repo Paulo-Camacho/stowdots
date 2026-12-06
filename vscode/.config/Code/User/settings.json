@@ -36,7 +36,7 @@
   "workbench.settings.applyToAllProfiles": [],
   "workbench.colorTheme": "Ship at Sea",
 
-  "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace",
+  "editor.fontFamily": "'Iosevka Nerd Font Mono', monospace",
   "editor.fontSize": 14,
   "editor.fontLigatures": "'calt', 'liga'",
   "editor.minimap.enabled": false,
@@ -50,7 +50,7 @@
 
   "breadcrumbs.enabled": false,
 
-  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font Mono",
+  "terminal.integrated.fontFamily": "Iosevka Nerd Font Mono",
   "terminal.integrated.fontLigatures.enabled": true,
   "terminal.integrated.initialHint": false,
 
@@ -129,5 +129,5 @@
   "workbench.preferredHighContrastColorTheme": "Atom One Dark"
 
   // Alternative font:
-  // "editor.fontFamily": "'Iosevka Nerd Font Mono', 'JetBrains Mono', monospace"
+  // "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace"
 }

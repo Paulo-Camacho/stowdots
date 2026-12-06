@@ -30,7 +30,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
 	-- files, finding, syntax
-	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/nvim-lua/plenary.nvim", -- required by telescope
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/nvim-telescope/telescope-fzf-native.nvim", -- optional, big speedup
@@ -86,7 +85,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- these all run after vim.pack.add() above, so every plugin is already on
 -- the runtimepath
-require("config.oil")
 require("config.telescope")
 require("config.lsp")
 require("config.completion")

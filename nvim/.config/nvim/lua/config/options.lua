@@ -1,9 +1,9 @@
 local opt = vim.opt
 
--- line numbers are off; <leader>ul / <leader>uL toggle absolute / relative
+-- <leader>ul / <leader>uL toggle absolute / relative
+opt.number = true
 opt.cursorline = true
 opt.signcolumn = "yes" -- always reserved, so signs never shove the text sideways
-opt.showmode = false -- the statusline shows the mode
 opt.termguicolors = true
 
 -- attach a highlight group to each cursor mode so nvim emits OSC 12 and drives
@@ -34,8 +34,7 @@ opt.ignorecase = true
 opt.smartcase = true -- case-sensitive once the pattern has a capital
 opt.inccommand = "nosplit" -- live preview of :s///
 
--- splits open right / below. oil's preview uses these in a normal window
--- (`nvim .`); float.preview_split controls it in the floating explorer.
+-- splits open right / below
 opt.splitright = true
 opt.splitbelow = true
 opt.splitkeep = "screen" -- opening a split does not scroll the text you read

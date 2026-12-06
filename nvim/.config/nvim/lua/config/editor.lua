@@ -4,8 +4,8 @@
 -- config.pairs.
 
 -- ---------------------------------------------------------------- snacks ---
--- snacks is a bundle. only the pieces that do not duplicate oil/telescope are
--- on: picker and explorer stay off.
+-- snacks is a bundle. only the pieces that do not duplicate telescope are on:
+-- the picker stays off, but its explorer is the file tree.
 require("snacks").setup({
 	bigfile = { enabled = true }, -- strip treesitter/lsp off huge files
 	quickfile = { enabled = true }, -- render the file before plugins load
@@ -23,8 +23,28 @@ require("snacks").setup({
 	terminal = { enabled = true },
 
 	scroll = { enabled = true }, -- smooth-scroll animation
-	picker = { enabled = false }, -- telescope owns this
-	explorer = { enabled = false }, -- oil owns this
+	picker = {
+		enabled = false, -- telescope owns picking; `sources` still configures the tree
+		sources = {
+			explorer = {
+				hidden = true,
+				win = {
+					list = {
+						keys = {
+							-- vscode-style: `-` collapses the folder you are in and
+							-- lands on it, like h / left-arrow
+							["-"] = "explorer_close",
+							-- the root is fixed for the session (config.keymaps), so
+							-- the keys that move it are off
+							["."] = false,
+							["<BS>"] = false,
+						},
+					},
+				},
+			},
+		},
+	},
+	explorer = { enabled = true }, -- the file tree; replaces netrw, so `nvim .` opens it
 	dashboard = {
 		enabled = true,
 		preset = {
@@ -33,7 +53,7 @@ require("snacks").setup({
 				{ key = "n", desc = "New file", action = ":ene | startinsert" },
 				{ key = "g", desc = "Grep", action = ":lua require('telescope.builtin').live_grep()" },
 				{ key = "r", desc = "Recent files", action = ":lua require('telescope.builtin').oldfiles()" },
-				{ key = "e", desc = "File explorer", action = ":Oil" },
+				{ key = "e", desc = "File explorer", action = ":lua Snacks.explorer()" },
 				{ key = "q", desc = "Quit", action = ":qa" },
 			},
 		},
