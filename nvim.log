@@ -1,0 +1,5 @@
+WRN 2026-12-06T16:03:13.998 ?.29532    server_start:197: Failed to start server: operation not permitted: /var/folders/m3/816ndwrj6_j77f1st4_kfshr0000gp/T/nvim.emperor/JpOhzF/nvim.29532.0
+WRN 2026-12-06T16:03:25.642 ?.29719    server_start:197: Failed to start server: operation not permitted: /var/folders/m3/816ndwrj6_j77f1st4_kfshr0000gp/T/nvim.emperor/Jan0DA/nvim.29719.0
+WRN 2026-12-06T16:03:25.642 ?.29717    server_start:197: Failed to start server: operation not permitted: /var/folders/m3/816ndwrj6_j77f1st4_kfshr0000gp/T/nvim.emperor/xNVD6h/nvim.29717.0
+WRN 2026-12-06T16:03:36.884 ?.29907    server_start:197: Failed to start server: operation not permitted: /var/folders/m3/816ndwrj6_j77f1st4_kfshr0000gp/T/nvim.emperor/IMfl1E/nvim.29907.0
+WRN 2026-12-06T16:03:48.905 ?.30062    server_start:197: Failed to start server: operation not permitted: /var/folders/m3/816ndwrj6_j77f1st4_kfshr0000gp/T/nvim.emperor/QRue9l/nvim.30062.0
