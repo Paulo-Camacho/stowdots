@@ -1,0 +1,9 @@
+{
+	"id": "734-new-note",
+	"name": "+ instant new note",
+	"author": "Paulo Camacho",
+	"version": "0.0.1",
+	"minAppVersion": "1.5.0",
+	"description": "inside of mobile, the + button now creates a new note instantly.",
+	"isDesktopOnly": false
+}

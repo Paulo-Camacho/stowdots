@@ -86,8 +86,8 @@
     "dock": "right",
     "default_model": {
       "effort": "medium",
-      "provider": "zed.dev",
-      "model": "gpt-5.6-terra",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
       "enable_thinking": true,
     },
     "favorite_models": [],
@@ -248,6 +248,6 @@
   "theme": {
     "mode": "dark",
     "light": "8008 Light",
-    "dark": "8008 Dark",
+    "dark": "Ayu Dark",
   },
 }
