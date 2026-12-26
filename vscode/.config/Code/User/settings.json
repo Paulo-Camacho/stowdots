@@ -128,7 +128,9 @@
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "workbench.preferredHighContrastColorTheme": "Atom One Dark",
   "markdown-preview-enhanced.previewTheme": "atom-dark.css",
-  "workbench.colorTheme": "734"
+  "workbench.colorTheme": "flexoki-light",
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false
 
   // Alternative font:
   // "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace"

@@ -37,6 +37,13 @@ personal dot files
     - preserve an existing config and link it into place:
         - $ stow --adopt --no-folding tern
 
+- ghostty
+    - `config` plus `tabs.css`, which makes the selected tab black and the
+      others grey; `omarchy restart terminal` applies edits to open windows
+    - on a new machine, move aside an existing `~/.config/ghostty/config`
+      first, then link:
+        - $ stow --no-folding --target="$HOME" ghostty
+
 - hyprland input / trackpad (Omarchy)
     - `hypr-input/.config/hypr/input.lua` holds the 'real' settings:
       natural scrolling, clickfinger, per-app scroll speeds, three-finger
