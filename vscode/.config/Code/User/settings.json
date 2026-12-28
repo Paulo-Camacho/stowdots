@@ -128,7 +128,7 @@
   "chat.titleBar.openInAgentsWindow.enabled": false,
   "workbench.preferredHighContrastColorTheme": "Atom One Dark",
   "markdown-preview-enhanced.previewTheme": "atom-dark.css",
-  "workbench.colorTheme": "flexoki-light",
+  "workbench.colorTheme": "Omarchy",
   "git.enableSmartCommit": true,
   "git.confirmSync": false
 
