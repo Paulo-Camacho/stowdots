@@ -1,5 +1,6 @@
-{ "workbench.colorTheme": "Omarchy",
-    "workbench.activityBar.location": "default", 
+{
+    "workbench.colorTheme": "Omarchy",
+    "workbench.activityBar.location": "default",
     "workbench.statusBar.visible": true,
     "workbench.editor.showTabs": "multiple",
     "window.commandCenter": false,

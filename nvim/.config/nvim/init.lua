@@ -47,4 +47,4 @@ if vim.env.NVIM_734_DEV ~= "0" and vim.uv.fs_stat(theme_dev) then
 	vim.api.nvim_create_user_command("Theme734Reload", reload, { desc = "Reload local 734 colorscheme" })
 end
 
-vim.cmd.colorscheme("734")
+vim.cmd.colorscheme("734-light")
