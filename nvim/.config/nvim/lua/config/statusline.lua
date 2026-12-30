@@ -39,20 +39,19 @@ function M.filepath()
 	return rel and vim.fn.fnamemodify(cwd, ":t") .. "/" .. rel or vim.fn.fnamemodify(name, ":~")
 end
 
-function M.setup()
-	-- %{} keeps a literal % in filenames safe, %< truncates the path from the left
-	local sl = "v:lua.require'config.statusline'."
-	vim.o.statusline = "%{%"
-		.. sl
-		.. "mode()%} "
-		.. "%{%"
-		.. sl
-		.. "diagnostics()%} "
-		.. "%<%{"
-		.. sl
-		.. "filepath()} %r%m"
+function M.render()
+	if vim.bo.filetype == "snacks_layout_box" then
+		return "%#NormalFloat#%=" -- blank under the file tree
+	end
+	return M.mode()
+		.. " "
+		.. M.diagnostics()
+		-- %{} keeps a literal % in filenames safe, %< truncates the path from the left
+		.. " %<%{v:lua.require'config.statusline'.filepath()} %r%m"
 		-- shiftwidth() falls back to tabstop
 		.. "%=%{&expandtab ? 'spaces' : 'tabs'}:%{shiftwidth()}  %{&filetype}  %3l:%-2c "
 end
+
+function M.setup() vim.o.statusline = "%{%v:lua.require'config.statusline'.render()%}" end
 
 return M

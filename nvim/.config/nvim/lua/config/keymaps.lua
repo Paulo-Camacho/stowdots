@@ -45,20 +45,21 @@ local function pick(name)
 	return function() require("telescope.builtin")[name]() end
 end
 
-map("n", "<leader><leader>", pick("find_files"), { desc = "find files" })
--- falls back to cwd for unnamed buffers
-map("n", "<leader>.", function()
-	local dir = vim.fn.expand("%:p:h")
-	if dir == "" then
-		dir = vim.uv.cwd()
-	end
+local function find_files_in(dir)
 	require("telescope.builtin").find_files({
 		cwd = dir,
 		prompt_title = "files in " .. vim.fn.fnamemodify(dir, ":~"),
 	})
+end
+
+map("n", "<leader><leader>", function() find_files_in(vim.uv.cwd()) end, { desc = "find files" })
+-- falls back to cwd for unnamed buffers
+map("n", "<leader>.", function()
+	local dir = vim.fn.expand("%:p:h")
+	find_files_in(dir ~= "" and dir or vim.uv.cwd())
 end, { desc = "find files in buffer's dir" })
 map("n", "<leader>/", pick("live_grep"), { desc = "grep workspace" })
-map("n", "<leader>l", pick("buffers"), { desc = "buffer list" })
+map("n", "<leader>bb", pick("buffers"), { desc = "buffer list" })
 map("n", "<leader>r", pick("oldfiles"), { desc = "recent files" })
 map("n", "<leader>sR", pick("resume"), { desc = "resume last picker" })
 map("n", "<leader>sh", pick("help_tags"), { desc = "search help" })

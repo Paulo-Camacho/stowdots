@@ -22,6 +22,7 @@ require("mason").setup()
 require("mason-tool-installer").setup({
 	ensure_installed = ensure_tools,
 })
+require("mason-tool-installer").check_install(false) -- its own startup check runs before this loads
 
 vim.lsp.config("lua_ls", {
 	settings = {

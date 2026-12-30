@@ -66,9 +66,19 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-require("config.telescope")
-require("config.lsp")
-require("config.completion")
-require("config.format")
 require("config.editor")
-require("config.pairs") -- wraps blink, so it goes last
+
+-- draw the first screen, then load the rest
+vim.api.nvim_create_autocmd("VimEnter", {
+	desc = "load heavier plugins after startup",
+	once = true,
+	callback = function()
+		vim.defer_fn(function()
+			require("config.telescope")
+			require("config.lsp")
+			require("config.completion")
+			require("config.format")
+			require("config.pairs") -- wraps blink, so it goes last
+		end, 10)
+	end,
+})

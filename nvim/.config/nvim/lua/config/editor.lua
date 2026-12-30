@@ -24,8 +24,11 @@ require("snacks").setup({
 			explorer = {
 				hidden = true,
 				win = {
+					-- keyd sends esc for j+k, so esc must not close the tree (q does)
+					input = { keys = { ["<Esc>"] = "focus_list" } },
 					list = {
 						keys = {
+							["<Esc>"] = false,
 							-- collapse the current folder
 							["-"] = "explorer_close",
 							-- the root is fixed, so moving it is off
