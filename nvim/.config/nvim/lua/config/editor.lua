@@ -19,7 +19,14 @@ require("snacks").setup({
 	scope = { enabled = true },
 	statuscolumn = { enabled = true },
 	words = { enabled = true }, -- ]] / [[ between lsp references
-	lazygit = { enabled = true },
+	lazygit = {
+		enabled = true,
+		theme = {
+			selectedLineBgColor = { bg = "WinSeparator" },
+			activeBorderColor = { fg = "Function", bold = true },
+			cherryPickedCommitFgColor = { fg = "StatusLine" },
+		},
+	},
 	terminal = { enabled = true },
 
 	scroll = { enabled = true }, -- smooth-scroll animation
