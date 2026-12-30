@@ -2,7 +2,7 @@
 # config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
 # Theme: Atom
-theme = "Ayu Light"
+theme = "Ayu"
 
 # Font
 font-family = "Iosevka Nerd Font"
