@@ -6,7 +6,7 @@ autocmd({ "InsertLeave", "TextChanged", "FocusLost", "BufLeave" }, {
 	group = group,
 	callback = function(args)
 		local bo = vim.bo[args.buf]
-		-- only real, named, writable files: no help, quickfix, terminal, ...
+		-- skip help, quickfix, terminals and unnamed buffers
 		if
 			bo.modified
 			and bo.modifiable
@@ -17,12 +17,6 @@ autocmd({ "InsertLeave", "TextChanged", "FocusLost", "BufLeave" }, {
 			vim.api.nvim_buf_call(args.buf, function() vim.cmd("silent! update") end)
 		end
 	end,
-})
-
-autocmd("TextYankPost", {
-	desc = "flash yanked text",
-	group = group,
-	callback = function() vim.hl.on_yank({ timeout = 100 }) end,
 })
 
 autocmd("FileType", {
@@ -38,7 +32,7 @@ autocmd("BufReadPost", {
 	callback = function(args)
 		local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
 		local in_range = mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(args.buf)
-		-- a commit message always starts at the top
+		-- commit messages start at the top
 		if in_range and vim.bo[args.buf].filetype ~= "gitcommit" then
 			pcall(vim.api.nvim_win_set_cursor, 0, mark)
 		end

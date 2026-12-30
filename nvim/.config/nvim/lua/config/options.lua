@@ -1,15 +1,11 @@
 local opt = vim.opt
 
--- <leader>ul / <leader>uL toggle absolute / relative
 opt.number = true
 opt.cursorline = true
-opt.signcolumn = "yes" -- always reserved, so signs never shove the text sideways
+opt.signcolumn = "yes"
 opt.termguicolors = true
 
--- attach a highlight group to each cursor mode so nvim emits OSC 12 and drives
--- the cursor color itself instead of inheriting the terminal's. nonzero
--- blinkon/blinkoff asks for a blinking cursor (DECSCUSR); the fade timing is
--- kitty's (cursor_blink_interval in kitty.conf).
+-- let the theme color the cursor, not the terminal
 local blink = "-Cursor-blinkwait700-blinkon600-blinkoff600"
 opt.guicursor = {
 	"n-v-c-sm:block" .. blink,
@@ -17,44 +13,34 @@ opt.guicursor = {
 	"r-cr-o:hor20" .. blink,
 }
 
--- indentation
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true
-vim.g.markdown_recommended_style = 0 -- stop the ftplugin forcing 4-space tabs
+vim.g.markdown_recommended_style = 0 -- no forced 4-space tabs
 
--- wrapping: soft-wrap at word boundaries, never insert real line breaks
-opt.wrap = true
 opt.linebreak = true
-opt.textwidth = 0
-opt.virtualedit = "all" -- the cursor may sit past the end of a line
+opt.virtualedit = "all" -- cursor can go past the end of a line
 
--- search
 opt.ignorecase = true
-opt.smartcase = true -- case-sensitive once the pattern has a capital
-opt.inccommand = "nosplit" -- live preview of :s///
+opt.smartcase = true
 
--- splits open right / below
 opt.splitright = true
 opt.splitbelow = true
-opt.splitkeep = "screen" -- opening a split does not scroll the text you read
+opt.splitkeep = "screen"
 
--- files
-opt.clipboard = "unnamedplus" -- share the system clipboard
-opt.undofile = true -- undo survives closing the file
+opt.clipboard = "unnamedplus"
+opt.undofile = true
 opt.undolevels = 10000
-opt.confirm = true -- ask instead of failing on :q with unsaved changes
-opt.autowriteall = true -- also save on :next, :make, :!cmd, buffer switches
-opt.swapfile = false -- autosave (config.autocmds) keeps the file on disk current
+opt.confirm = true
+opt.autowriteall = true
+opt.swapfile = false -- autosave covers it
 
--- timing
-opt.updatetime = 200 -- CursorHold delay: lsp document highlight
-opt.timeoutlen = 400 -- how long which-key waits before showing its popup
+opt.updatetime = 200 -- cursorhold delay
+opt.timeoutlen = 400
 
--- ui
 opt.scrolloff = 4
 opt.sidescrolloff = 8
-opt.pumheight = 12 -- cap the completion menu instead of covering the file
-opt.list = true -- snacks' indent guides read better with these on
+opt.pumheight = 12
+opt.list = true
 opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
-opt.fillchars:append({ eob = " " }) -- no ~ column past the last line
+opt.fillchars:append({ eob = " " })

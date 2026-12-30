@@ -1,8 +1,5 @@
--- :h statusline to see options
 local M = {}
 
--- name, hl group. Colors are the theme's job: these are the mode groups
--- colorschemes define for statuslines, and the bar itself is StatusLine
 local modes = {
 	n = { "normal", "MiniStatuslineModeNormal" },
 	nt = { "normal", "MiniStatuslineModeOther" },
@@ -32,8 +29,6 @@ function M.diagnostics()
 		.. (warnings and "%#DiagnosticWarn# warnings:" .. warnings .. "%*" or "")
 end
 
--- cwd's own name plus the path under it (nvim/lua/config/init.lua), or the
--- real path with $HOME as ~ for files outside cwd
 function M.filepath()
 	local name = vim.api.nvim_buf_get_name(0)
 	if name == "" then
@@ -45,10 +40,7 @@ function M.filepath()
 end
 
 function M.setup()
-	-- %{%...%} re-reads the result as statusline items (for the %#hl# codes);
-	-- plain %{...} inserts the path as text, so a % in a filename is safe.
-	-- %< marks where to truncate first, so a long path loses leading
-	-- directories instead of the filename
+	-- %{} keeps a literal % in filenames safe, %< truncates the path from the left
 	local sl = "v:lua.require'config.statusline'."
 	vim.o.statusline = "%{%"
 		.. sl
@@ -59,7 +51,7 @@ function M.setup()
 		.. "%<%{"
 		.. sl
 		.. "filepath()} %r%m"
-		-- shiftwidth() is the effective indent: it resolves sw=0 to tabstop
+		-- shiftwidth() falls back to tabstop
 		.. "%=%{&expandtab ? 'spaces' : 'tabs'}:%{shiftwidth()}  %{&filetype}  %3l:%-2c "
 end
 

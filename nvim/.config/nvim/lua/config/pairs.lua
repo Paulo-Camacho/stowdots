@@ -1,19 +1,6 @@
--- auto-closing brackets and quotes, vscode-style ("autoCloseBefore"): a
--- closer is only inserted when the char right after the cursor is whitespace,
--- end of line, or one of ; : . , = ) ] } >. typing ( in front of `foo` gives
--- `(foo`, ready to wrap it, not `()foo`.
---
--- two things insert closers, and both follow the rule: mini.pairs (typing) and
--- blink.cmp (accepting a function completion).
+-- only add a closer before whitespace, punctuation or end of line
 local close_before = "[%s;:.,=%)%]%}>]"
 
--- ------------------------------------------------------------- mini.pairs ---
--- neigh_pattern is two chars, [before][after] the cursor. mini.pairs pads the
--- line with \r and \n, so %s in `close_before` also matches end of line.
--- <CR> between a pair opens an indented line; blink's "enter" preset falls
--- back to that <CR> when the completion menu is closed.
----@param pair string two chars, opener then closer
----@param before string? pattern for the char before the cursor
 local function pair_spec(pair, before)
 	local is_quote = pair:sub(1, 1) == pair:sub(2, 2)
 	return {
@@ -45,14 +32,8 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- -------------------------------------------------------------- blink.cmp ---
--- accepting a function/method appends `()` (blink's auto_brackets) or expands
--- a call snippet from the server (`map(${1:fn})`). neither looks at what
--- follows the cursor, so completing `map` in front of `foo` left `map()foo`.
--- when the rule above says no closer, insert the bare name instead.
---
--- this wraps a blink internal (no public hook exists); the assert makes a
--- rename in a blink update fail loudly here instead of silently reverting.
+-- same rule for blink's completions: no () in front of a word
+-- wraps a blink internal, so fail loudly if it moves
 local brackets = require("blink.cmp.completion.brackets")
 local kinds = require("blink.cmp.types").CompletionItemKind
 local add_brackets = assert(brackets.add_brackets, "blink.cmp: brackets.add_brackets moved")
@@ -62,12 +43,12 @@ brackets.add_brackets = function(ctx, filetype, item)
 	local text_edit = item.textEdit
 	local col = text_edit.range["end"].character + 1
 	local next_char = vim.api.nvim_get_current_line():sub(col, col)
-	-- an opener already in front is blink's own case: it skips past it
+	-- blink skips past an existing opener itself
 	if next_char == "" or next_char == "(" or next_char:match(close_before) then
 		return add_brackets(ctx, filetype, item)
 	end
 
-	-- server-side call snippet: keep just the name
+	-- call snippet from the server: keep just the name
 	local is_callable = item.kind == kinds.Function or item.kind == kinds.Method
 	local name = is_callable and text_edit.newText:match("^([^%(%s]+)%(")
 	if name then

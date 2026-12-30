@@ -1,12 +1,6 @@
--- every global keymap. this file is required before config.plugins runs, so
--- anything that touches a plugin is wrapped in a function and resolved on
--- keypress. buffer-local maps live next to the plugin that owns the buffer.
--- "x" (visual) is used instead of "v" throughout: "v" also covers select mode,
--- where these would hijack typing over a snippet placeholder.
 local map = vim.keymap.set
 vim.g.mapleader = " "
 
--- ---------------------------------------------------------------- editing ---
 map("n", ";", ":", { desc = "command mode" })
 map("i", "jk", "<Esc>", { desc = "leave insert mode" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "clear search highlight" })
@@ -14,8 +8,7 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "clear search highlight" })
 map({ "n", "x" }, "H", "_", { desc = "start of line" })
 map({ "n", "x" }, "L", "$", { desc = "end of line" })
 
--- bare j/k walk display lines; a count (5j) still jumps real lines. operator-
--- pending is left out on purpose so dj/yj keep working on whole real lines.
+-- j/k move by display line, or by real line with a count
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = "down by display line" })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = "up by display line" })
 
@@ -26,7 +19,6 @@ map("n", "<leader>pd", "<cmd>r!date<CR>", { desc = "paste today's date" })
 map("n", "<leader>pt", "0i- [ ] ", { desc = "insert a todo tick box" })
 map("n", "<leader>px", "F[lrx", { desc = "check a todo tick box" })
 
--- ------------------------------------------------------ buffers / windows ---
 map("n", "<leader>bn", "<cmd>bnext<CR>", { desc = "buffer next" })
 map("n", "<leader>bp", "<cmd>bprevious<CR>", { desc = "buffer previous" })
 map("n", "<leader>bk", "<cmd>bdelete<CR>", { desc = "buffer kill" })
@@ -49,14 +41,12 @@ map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "shorter window" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "narrower window" })
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "wider window" })
 
--- -------------------------------------------------------------- telescope ---
 local function pick(name)
 	return function() require("telescope.builtin")[name]() end
 end
 
 map("n", "<leader><leader>", pick("find_files"), { desc = "find files" })
--- find files under the current buffer's dir, falling back to cwd for unnamed
--- buffers
+-- falls back to cwd for unnamed buffers
 map("n", "<leader>.", function()
 	local dir = vim.fn.expand("%:p:h")
 	if dir == "" then
@@ -67,11 +57,8 @@ map("n", "<leader>.", function()
 		prompt_title = "files in " .. vim.fn.fnamemodify(dir, ":~"),
 	})
 end, { desc = "find files in buffer's dir" })
--- <leader>/ is the LazyVim name, <leader>sg omarchy's "Space S G"
 map("n", "<leader>/", pick("live_grep"), { desc = "grep workspace" })
-map("n", "<leader>sg", pick("live_grep"), { desc = "grep workspace" })
 map("n", "<leader>l", pick("buffers"), { desc = "buffer list" })
-map("n", "<leader>bb", pick("buffers"), { desc = "buffer list" })
 map("n", "<leader>r", pick("oldfiles"), { desc = "recent files" })
 map("n", "<leader>sR", pick("resume"), { desc = "resume last picker" })
 map("n", "<leader>sh", pick("help_tags"), { desc = "search help" })
@@ -86,10 +73,7 @@ map("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "search todo comments"
 map("n", "<leader>gc", pick("git_commits"), { desc = "git commits" })
 map("n", "<leader>gt", pick("git_status"), { desc = "git status" })
 
--- --------------------------------------------------------------- explorer ---
--- the tree's root is fixed for this nvim: the directory you launched it in, or
--- the one you named (`nvim ~/proj` cds there first, like `code ~/proj`). the
--- tree's options live with snacks in config.editor.
+-- the tree stays rooted where nvim was opened
 local arg = vim.fn.argv(0)
 if vim.fn.argc() == 1 and vim.fn.isdirectory(arg) == 1 then
 	vim.fn.chdir(arg)
@@ -97,7 +81,6 @@ end
 local root = vim.uv.cwd()
 map("n", "<leader>e", function() require("snacks").explorer({ cwd = root }) end, { desc = "file tree" })
 
--- ------------------------------------------------------ git / terminal ---
 map("n", "<leader>gg", function() require("snacks").lazygit() end, { desc = "lazygit" })
 map("n", "<leader>gl", function() require("snacks").lazygit.log() end, { desc = "lazygit log" })
 
@@ -107,12 +90,10 @@ for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
 end
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "leave terminal mode" })
 
--- ------------------------------------------------------------------ flash ---
 map({ "x", "o" }, "s", function() require("flash").jump() end, { desc = "flash jump" })
 map({ "x", "o" }, "S", function() require("flash").treesitter() end, { desc = "flash treesitter" })
 map("o", "r", function() require("flash").remote() end, { desc = "remote flash" })
 
--- ------------------------------------------------- diagnostics / quickfix ---
 local function diagnostic_jump(count, severity)
 	return function() vim.diagnostic.jump({ count = count, float = true, severity = severity }) end
 end
@@ -129,7 +110,6 @@ map("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>", { desc = "location lis
 map("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "quickfix list" })
 map("n", "<leader>xt", "<cmd>TodoTrouble<cr>", { desc = "todo comments" })
 
--- ------------------------------------------------------------------- code ---
 map(
 	{ "n", "x" },
 	"<leader>cf",
@@ -144,7 +124,6 @@ map(
 	{ desc = "toggle light/dark theme" }
 )
 
--- ---------------------------------------------------------------- toggles ---
 local function toggle_opt(name)
 	return function()
 		local on = not vim.opt_local[name]:get()
@@ -159,7 +138,6 @@ map("n", "<leader>uL", toggle_opt("relativenumber"), { desc = "toggle relative n
 map("n", "<leader>us", toggle_opt("spell"), { desc = "toggle spell" })
 map("n", "<leader>uc", toggle_opt("cursorline"), { desc = "toggle cursorline" })
 
--- format-on-save is off by default (config.format); this is the switch
 map("n", "<leader>uf", function()
 	vim.g.autoformat = not vim.g.autoformat
 	vim.notify("format on save: " .. tostring(vim.g.autoformat))

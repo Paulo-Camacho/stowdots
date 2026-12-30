@@ -1,8 +1,3 @@
--- conform.nvim: formatting.
---
--- format-on-save is OFF by default, the way omarchy ships LazyVim
--- (`vim.g.autoformat = false`). <leader>uf toggles it, <leader>cf formats the
--- buffer by hand. the toggle is global, so it survives switching buffers.
 vim.g.autoformat = false
 
 local conform = require("conform")
@@ -27,7 +22,7 @@ conform.setup({
 		markdown = { "prettier" },
 	},
 
-	-- conform asks this before every write; returning nil skips formatting
+	-- nil skips formatting
 	format_on_save = function(buf)
 		if not vim.g.autoformat or vim.b[buf].autoformat == false then
 			return nil
@@ -36,7 +31,7 @@ conform.setup({
 	end,
 
 	formatters = {
-		-- 4-space indents for C and shell (vim itself uses 2, see config.options)
+		-- 4-space indents for c and shell
 		clang_format = {
 			prepend_args = { "--style={BasedOnStyle: llvm, IndentWidth: 4}" },
 		},
@@ -46,7 +41,7 @@ conform.setup({
 	},
 })
 
--- :Format works on a range too, so `:'<,'>Format` formats a selection
+-- works on a range too
 vim.api.nvim_create_user_command("Format", function(args)
 	local range = nil
 	if args.count ~= -1 then

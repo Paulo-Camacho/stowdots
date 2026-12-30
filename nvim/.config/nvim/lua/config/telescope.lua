@@ -1,4 +1,3 @@
--- telescope: fuzzy finding. keymaps live in config.keymaps.
 local telescope = require("telescope")
 
 telescope.setup({
@@ -9,8 +8,8 @@ telescope.setup({
 		layout_config = {
 			prompt_position = "top",
 			horizontal = {
-				preview_width = 0.55, -- preview takes the right 55%
-				preview_cutoff = 100, -- drop the preview under 100 columns
+				preview_width = 0.55,
+				preview_cutoff = 100, -- no preview under 100 columns
 			},
 		},
 		-- stylua: ignore
@@ -23,8 +22,8 @@ telescope.setup({
 			i = {
 				["<C-j>"] = "move_selection_next",
 				["<C-k>"] = "move_selection_previous",
-				["<C-u>"] = false, -- back to vim's own: clear the prompt line
-				["<Esc>"] = "close", -- one Esc closes instead of going to normal mode
+				["<C-u>"] = false, -- clear the prompt line
+				["<Esc>"] = "close", -- close without normal mode
 			},
 		},
 	},
@@ -33,4 +32,4 @@ telescope.setup({
 	},
 })
 
-pcall(telescope.load_extension, "fzf") -- no-op if `make` has not run yet
+pcall(telescope.load_extension, "fzf") -- skipped if not built

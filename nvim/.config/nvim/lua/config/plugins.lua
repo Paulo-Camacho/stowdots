@@ -1,7 +1,3 @@
--- plugin list (vim.pack) and treesitter. every other plugin is configured in
--- its own config.* module, required at the bottom.
-
--- parsers treesitter should keep installed
 -- stylua: ignore
 local ts_langs = {
 	"c", "cpp", "python", "html", "css", "javascript", "typescript", "tsx",
@@ -10,7 +6,7 @@ local ts_langs = {
 	"make", "cmake", "query", "regex", "toml", "yaml", "xml", "java",
 }
 
--- build hooks must be registered BEFORE vim.pack.add(), or they miss the install
+-- must be registered before vim.pack.add()
 vim.api.nvim_create_autocmd("PackChanged", {
 	desc = "plugin build steps",
 	callback = function(ev)
@@ -19,8 +15,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			return
 		end
 		if name == "nvim-treesitter" then
-			-- deferred: this fires from inside vim.pack.add(), before the plugin
-			-- is on the runtimepath, so require() here would fail
+			-- not on the runtimepath yet
 			vim.schedule(function() require("nvim-treesitter").install(ts_langs) end)
 		elseif name == "telescope-fzf-native.nvim" then
 			vim.system({ "make" }, { cwd = ev.data.path }):wait()
@@ -29,29 +24,23 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
-	-- files, finding, syntax
-	"https://github.com/nvim-lua/plenary.nvim", -- required by telescope
+	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/nvim-telescope/telescope.nvim",
-	"https://github.com/nvim-telescope/telescope-fzf-native.nvim", -- optional, big speedup
+	"https://github.com/nvim-telescope/telescope-fzf-native.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
 
-	-- lsp: nvim-lspconfig only ships lsp/*.lua configs for vim.lsp.enable();
-	-- mason installs the servers, mason-lspconfig wires the two together
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/mason-org/mason-lspconfig.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 
-	-- completion. pinned to the v1 tag range so blink downloads a prebuilt
-	-- fuzzy-matcher binary instead of needing a local cargo build
+	-- v1 tags ship a prebuilt binary
 	{ src = "https://github.com/Saghen/blink.cmp", version = vim.version.range("1") },
 	"https://github.com/rafamadriz/friendly-snippets",
 
-	-- formatting
 	"https://github.com/stevearc/conform.nvim",
 
-	-- editor / ui, the omarchy (LazyVim) layer
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/folke/which-key.nvim",
 	"https://github.com/folke/flash.nvim",
@@ -63,14 +52,10 @@ vim.pack.add({
 	"https://github.com/nvim-mini/mini.surround",
 	"https://github.com/nvim-mini/mini.pairs",
 
-	-- colorscheme (734 + 734light), loaded by init.lua
+	-- 734 and 734light
 	"https://github.com/734theme/734neovim",
 })
 
--- treesitter highlighting, enabled per buffer. nvim-treesitter's `main` branch
--- only installs parsers; it never touches highlighting itself. pcall means a
--- missing or ABI-stale parser silently falls back to the regex syntax file
--- instead of throwing on every buffer open.
 vim.api.nvim_create_autocmd("FileType", {
 	desc = "start treesitter highlighting when a parser exists",
 	callback = function(ev)
@@ -81,11 +66,9 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- these all run after vim.pack.add() above, so every plugin is already on
--- the runtimepath
 require("config.telescope")
 require("config.lsp")
 require("config.completion")
 require("config.format")
 require("config.editor")
-require("config.pairs") -- after completion: it wraps a blink function
+require("config.pairs") -- wraps blink, so it goes last

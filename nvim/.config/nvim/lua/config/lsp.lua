@@ -1,9 +1,3 @@
--- LSP. nvim 0.12 resolves servers itself: nvim-lspconfig ships `lsp/<name>.lua`
--- config files, vim.lsp.enable() turns them on, and mason-lspconfig calls
--- vim.lsp.enable() for every server mason has installed.
-
--- servers mason installs for us. clangd is deliberately absent: the system
--- one at /usr/bin/clangd is used instead, and a mason copy would shadow it.
 local ensure_servers = {
 	"lua_ls",
 	"pyright",
@@ -15,7 +9,6 @@ local ensure_servers = {
 	"marksman",
 }
 
--- formatters/linters, installed by mason-tool-installer and driven by conform
 local ensure_tools = {
 	"stylua",
 	"clang-format",
@@ -24,29 +17,18 @@ local ensure_tools = {
 	"shfmt",
 }
 
-require("mason").setup({
-	ui = { border = "rounded" },
-})
+require("mason").setup()
 
 require("mason-tool-installer").setup({
 	ensure_installed = ensure_tools,
-	run_on_start = true,
-	auto_update = false,
 })
 
--- every server inherits blink's completion capabilities (snippets, resolve
--- support, label details). `*` is the wildcard config vim.lsp merges first.
-vim.lsp.config("*", {
-	capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
-})
-
--- per-server overrides layered on top of nvim-lspconfig's defaults
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
 			runtime = { version = "LuaJIT" },
 			workspace = { checkThirdParty = false },
-			-- stop it asking which library `vim` comes from on every config file
+			-- stop it asking about the vim global
 			diagnostics = { globals = { "vim" } },
 			completion = { callSnippet = "Replace" },
 			telemetry = { enable = false },
@@ -69,13 +51,11 @@ vim.lsp.config("clangd", {
 
 require("mason-lspconfig").setup({
 	ensure_installed = ensure_servers,
-	automatic_enable = true, -- calls vim.lsp.enable() for what mason installed
 })
 
--- system clangd, outside mason's inventory
+-- system copy, not mason's
 vim.lsp.enable("clangd")
 
--- diagnostics: signs in the gutter, virtual text on the right, worst first
 vim.diagnostic.config({
 	severity_sort = true,
 	underline = { severity = vim.diagnostic.severity.ERROR },
@@ -86,7 +66,6 @@ vim.diagnostic.config({
 		prefix = "●",
 	},
 	float = {
-		border = "rounded",
 		source = "if_many",
 	},
 	signs = {
@@ -99,13 +78,10 @@ vim.diagnostic.config({
 	},
 })
 
--- rounded borders on hover/signature popups
 vim.o.winborder = "rounded"
 
--- buffer-local keymaps. these live here rather than in config.keymaps because
--- they only exist once a server actually attaches to the buffer.
 vim.api.nvim_create_autocmd("LspAttach", {
-	desc = "LSP buffer-local keymaps and document highlight",
+	desc = "lsp buffer-local keymaps",
 	callback = function(ev)
 		local buf = ev.buf
 		local function map(mode, lhs, rhs, desc)
@@ -132,24 +108,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
-		-- clangd only: jump between foo.c and foo.h
 		if client and client.name == "clangd" then
 			map("n", "<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>", "switch source/header")
-		end
-
-		-- highlight other uses of the symbol under the cursor
-		if client and client:supports_method("textDocument/documentHighlight") then
-			local group = vim.api.nvim_create_augroup("lsp-highlight-" .. buf, { clear = true })
-			vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-				group = group,
-				buffer = buf,
-				callback = vim.lsp.buf.document_highlight,
-			})
-			vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-				group = group,
-				buffer = buf,
-				callback = vim.lsp.buf.clear_references,
-			})
 		end
 	end,
 })

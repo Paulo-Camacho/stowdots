@@ -1,16 +1,8 @@
--- the omarchy/LazyVim editor layer: hunks, hints, hops, hunting TODOs.
--- global keymaps for these live in config.keymaps; anything buffer-local
--- stays here, next to the plugin that creates the buffer. auto-pairs are in
--- config.pairs.
-
--- ---------------------------------------------------------------- snacks ---
--- snacks is a bundle. only the pieces that do not duplicate telescope are on:
--- the picker stays off, but its explorer is the file tree.
 require("snacks").setup({
-	bigfile = { enabled = true }, -- strip treesitter/lsp off huge files
-	quickfile = { enabled = true }, -- render the file before plugins load
-	indent = { enabled = true, scope = { enabled = false } }, -- indent guides, no current-scope highlight
-	input = { enabled = true, icon = "" }, -- pretty vim.ui.input, used by lsp rename
+	bigfile = { enabled = true },
+	quickfile = { enabled = true },
+	indent = { enabled = true, scope = { enabled = false } },
+	input = { enabled = true, icon = "" },
 	notifier = {
 		enabled = true,
 		timeout = 3000,
@@ -18,29 +10,25 @@ require("snacks").setup({
 	},
 	scope = { enabled = true },
 	statuscolumn = { enabled = true },
-	words = { enabled = true }, -- ]] / [[ between lsp references
+	words = { enabled = true },
 	lazygit = {
-		enabled = true,
 		theme = {
 			cherryPickedCommitFgColor = { fg = "MiniStatuslineModeNormal" },
 		},
 	},
-	terminal = { enabled = true },
 
-	scroll = { enabled = true }, -- smooth-scroll animation
+	scroll = { enabled = true },
 	picker = {
-		enabled = false, -- telescope owns picking; `sources` still configures the tree
+		enabled = false, -- telescope does the picking
 		sources = {
 			explorer = {
 				hidden = true,
 				win = {
 					list = {
 						keys = {
-							-- vscode-style: `-` collapses the folder you are in and
-							-- lands on it, like h / left-arrow
+							-- collapse the current folder
 							["-"] = "explorer_close",
-							-- the root is fixed for the session (config.keymaps), so
-							-- the keys that move it are off
+							-- the root is fixed, so moving it is off
 							["."] = false,
 							["<BS>"] = false,
 						},
@@ -49,7 +37,7 @@ require("snacks").setup({
 			},
 		},
 	},
-	explorer = { enabled = true }, -- the file tree; replaces netrw, so `nvim .` opens it
+	explorer = { enabled = true },
 	dashboard = {
 		enabled = true,
 		preset = {
@@ -65,9 +53,7 @@ require("snacks").setup({
 		sections = {
 			{ section = "header" },
 			{ section = "keys", gap = 1, padding = 1 },
-			-- snacks' built-in "startup" section requires lazy.nvim -- it calls
-			-- require("lazy.stats") and throws inside UIEnter without it, which
-			-- killed the whole dashboard. vim.pack can answer the same question.
+			-- the built-in startup section needs lazy.nvim
 			function()
 				local ms = (vim.uv.hrtime() - _G.NVIM_START) / 1e6
 				local loaded = #vim.tbl_filter(function(plugin) return plugin.active end, vim.pack.get())
@@ -84,12 +70,11 @@ require("snacks").setup({
 	},
 })
 
--- ------------------------------------------------------------- which-key ---
 local wk = require("which-key")
 wk.setup({
 	preset = "helix",
 	delay = 400,
-	icons = { mappings = false }, -- the descriptions already say enough
+	icons = { mappings = false },
 })
 wk.add({
 	{ "<leader>b", group = "buffer" },
@@ -104,7 +89,6 @@ wk.add({
 	{ "[", group = "prev" },
 })
 
--- -------------------------------------------------------------- gitsigns ---
 require("gitsigns").setup({
 	signs = {
 		add = { text = "▎" },
@@ -118,8 +102,7 @@ require("gitsigns").setup({
 		local gs = require("gitsigns")
 		local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc }) end
 
-		-- hunk navigation. inside a diff buffer ]c/[c already do this, so fall
-		-- back to them rather than fighting vim's own mapping.
+		-- keep vim's own ]c/[c in diffs
 		local function nav_hunk(direction, diff_key)
 			return function()
 				if vim.wo.diff then
@@ -142,36 +125,21 @@ require("gitsigns").setup({
 	end,
 })
 
--- ----------------------------------------------------------------- flash ---
--- two-character hops. `s` used to be substitute; `cl` still does that.
-require("flash").setup({
-	modes = {
-		-- leave / and ? alone: incremental search already works the way it does
-		search = { enabled = false },
-	},
-})
+require("flash").setup()
 
--- --------------------------------------------------------------- trouble ---
 require("trouble").setup({ focus = true })
 
--- --------------------------------------------------------- todo-comments ---
 require("todo-comments").setup()
 
--- ------------------------------------------------------------ ts-comments ---
--- nvim 0.12 comments with gc already; this only teaches it the right comment
--- string for embedded languages (jsx inside tsx, lua inside vimscript, ...)
 require("ts-comments").setup()
 
--- ------------------------------------------------------------ mini pieces ---
--- better a/i textobjects: ci( works across lines, va) picks the nearest pair,
--- plus `a` for an argument. af/if and al/il belong to treesitter textobjects
--- (function definition, loop) below, so mini.ai's "last" prefix is switched off.
+-- al/il are loops, set below
 require("mini.ai").setup({
 	n_lines = 500,
 	mappings = { around_last = "", inside_last = "" },
 })
 
--- surround, under `gs` so it does not eat flash's `s`
+-- gs prefix, since flash uses s
 require("mini.surround").setup({
 	mappings = {
 		add = "gsa",
@@ -184,9 +152,6 @@ require("mini.surround").setup({
 	},
 })
 
--- ------------------------------------------- treesitter textobjects (main) ---
--- the `main` branch exposes plain lua functions instead of installing its own
--- mappings, so the keymaps are spelled out here.
 require("nvim-treesitter-textobjects").setup({
 	select = { lookahead = true },
 	move = { set_jumps = true },
@@ -212,8 +177,7 @@ sel("al", "@loop.outer", "a loop")
 sel("il", "@loop.inner", "inner loop")
 sel("a/", "@comment.outer", "a comment")
 
--- in a diff window ]c/[c keep vim's own meaning (next/prev change), the same
--- fallback ]h/[h use in the gitsigns section
+-- keep vim's own ]c/[c in diffs
 local function goto_map(lhs, fn, obj, desc)
 	vim.keymap.set({ "n", "x", "o" }, lhs, function()
 		if lhs:sub(2) == "c" and vim.wo.diff then
