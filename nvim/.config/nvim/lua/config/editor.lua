@@ -23,12 +23,18 @@ require("snacks").setup({
 		sources = {
 			explorer = {
 				hidden = true,
+				actions = {
+					toggle_sort = function(picker) require("config.explorer").toggle_sort(picker) end,
+				},
 				win = {
 					-- keyd sends esc for j+k, so esc must not close the tree (q does)
 					input = { keys = { ["<Esc>"] = "focus_list" } },
 					list = {
 						keys = {
 							["<Esc>"] = false,
+							-- space acts at once here, so leader keys don't work in the tree
+							["<Space>"] = "toggle_sort",
+							["<leader>/"] = false,
 							-- collapse the current folder
 							["-"] = "explorer_close",
 							-- the root is fixed, so moving it is off
@@ -81,9 +87,8 @@ wk.setup({
 })
 wk.add({
 	{ "<leader>b", group = "buffer" },
-	{ "<leader>c", group = "code" },
+	{ "<leader>c", group = "code/checkmarks" },
 	{ "<leader>g", group = "git" },
-	{ "<leader>p", group = "print/paste" },
 	{ "<leader>s", group = "search" },
 	{ "<leader>u", group = "toggle ui" },
 	{ "<leader>x", group = "diagnostics/quickfix" },

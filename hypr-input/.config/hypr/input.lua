@@ -40,6 +40,7 @@ local touchpad_scroll = {
   -- GTK4 and Zed scroll less per unit, so speed them up.
   { "org.gnome.Nautilus", 0.45 },
   { "dev.zed.Zed", 0.55 },
+  { "(cadence|folio)", 1.20 },
   -- Terminals scroll in whole lines.
   { "(Alacritty|kitty|foot)", 0.80 },
   { "so\\.stencil\\.tern", 1 },

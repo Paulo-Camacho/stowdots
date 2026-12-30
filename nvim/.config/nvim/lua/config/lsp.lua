@@ -105,7 +105,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map({ "i", "n" }, "<C-s>", vim.lsp.buf.signature_help, "signature help")
 		map("n", "<leader>cr", vim.lsp.buf.rename, "rename symbol")
 		map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "code action")
-		map("n", "<leader>cd", vim.diagnostic.open_float, "line diagnostics")
+		map("n", "<leader>xd", vim.diagnostic.open_float, "line diagnostics")
 
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
 

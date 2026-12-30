@@ -15,9 +15,9 @@ map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true
 map("x", "J", ":m '>+1<CR>gv=gv", { silent = true, desc = "move selection down" })
 map("x", "K", ":m '<-2<CR>gv=gv", { silent = true, desc = "move selection up" })
 
-map("n", "<leader>pd", "<cmd>r!date<CR>", { desc = "paste today's date" })
-map("n", "<leader>pt", "0i- [ ] ", { desc = "insert a todo tick box" })
-map("n", "<leader>px", "F[lrx", { desc = "check a todo tick box" })
+map("n", "<leader>cd", "<cmd>r!date<CR>", { desc = "paste today's date" })
+map("n", "<leader>ct", "0i- [ ] ", { desc = "insert a todo tick box" })
+map("n", "<leader>cx", "F[lrx", { desc = "check a todo tick box" })
 
 map("n", "<leader>bn", "<cmd>bnext<CR>", { desc = "buffer next" })
 map("n", "<leader>bp", "<cmd>bprevious<CR>", { desc = "buffer previous" })
@@ -78,6 +78,9 @@ map("n", "<leader>gt", pick("git_status"), { desc = "git status" })
 local arg = vim.fn.argv(0)
 if vim.fn.argc() == 1 and vim.fn.isdirectory(arg) == 1 then
 	vim.fn.chdir(arg)
+	-- forget the directory, so nvim starts on the dashboard and not the tree
+	vim.cmd("%argdelete")
+	vim.api.nvim_buf_set_name(0, "")
 end
 local root = vim.uv.cwd()
 map("n", "<leader>e", function() require("snacks").explorer({ cwd = root }) end, { desc = "file tree" })
@@ -120,7 +123,7 @@ map(
 map("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "mason (lsp/tool installer)" })
 map(
 	"n",
-	"<leader>ct",
+	"<leader>ut",
 	function() vim.cmd.colorscheme(vim.g.colors_name == "734light" and "734" or "734light") end,
 	{ desc = "toggle light/dark theme" }
 )
