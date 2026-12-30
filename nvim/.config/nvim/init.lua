@@ -6,4 +6,4 @@ require("config.autocmds")
 require("config.plugins")
 require("config.statusline").setup()
 
-vim.cmd.colorscheme("734-light")
+vim.cmd.colorscheme("734light")

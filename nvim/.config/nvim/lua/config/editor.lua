@@ -22,9 +22,7 @@ require("snacks").setup({
 	lazygit = {
 		enabled = true,
 		theme = {
-			selectedLineBgColor = { bg = "WinSeparator" },
-			activeBorderColor = { fg = "Function", bold = true },
-			cherryPickedCommitFgColor = { fg = "StatusLine" },
+			cherryPickedCommitFgColor = { fg = "MiniStatuslineModeNormal" },
 		},
 	},
 	terminal = { enabled = true },

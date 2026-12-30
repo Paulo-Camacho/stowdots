@@ -140,7 +140,7 @@ map("n", "<leader>cm", "<cmd>Mason<cr>", { desc = "mason (lsp/tool installer)" }
 map(
 	"n",
 	"<leader>ct",
-	function() vim.cmd.colorscheme(vim.g.colors_name == "734-light" and "734" or "734-light") end,
+	function() vim.cmd.colorscheme(vim.g.colors_name == "734light" and "734" or "734light") end,
 	{ desc = "toggle light/dark theme" }
 )
 

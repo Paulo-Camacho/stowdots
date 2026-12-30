@@ -1,8 +1,8 @@
 {
   "plugins": {
-    "734": {
-      "rev": "d6707925c814198e01e8671ffdc6e66b49c3aa63",
-      "src": "git@github.com:Paulo-Camacho/734.git"
+    "734neovim": {
+      "rev": "bb46d792e50dc44f94ec9a3ef77551e95958027b",
+      "src": "https://github.com/734theme/734neovim"
     },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",

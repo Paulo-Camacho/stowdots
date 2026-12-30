@@ -63,8 +63,8 @@ vim.pack.add({
 	"https://github.com/nvim-mini/mini.surround",
 	"https://github.com/nvim-mini/mini.pairs",
 
-	-- colorscheme (734 + 734-light), loaded by init.lua
-	"git@github.com:Paulo-Camacho/734.git",
+	-- colorscheme (734 + 734light), loaded by init.lua
+	"https://github.com/734theme/734neovim",
 })
 
 -- treesitter highlighting, enabled per buffer. nvim-treesitter's `main` branch
