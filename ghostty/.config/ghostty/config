@@ -16,7 +16,6 @@ window-padding-y = 14
 confirm-close-surface=false
 resize-overlay = never
 gtk-toolbar-style = flat
-# Selected tab black, the others grey
 gtk-custom-css = tabs.css
 
 # Cursor styling
